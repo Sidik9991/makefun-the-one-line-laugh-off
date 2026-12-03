@@ -88,6 +88,9 @@ def shrink_to_fit(text):
 def main():
     best = max(CANDIDATES, key=lambda e: (score(e), -len(e[0])))
     line = shrink_to_fit(best[0])
+    # Flatten any stray line breaks or tabs so the entry stays on one line.
+    line = line.replace("\r", " ").replace("\n", " ").replace("\t", " ")
+    line = " ".join(line.split())
     # Self-validate the sealed gate: UTF-8, 1-200 chars, not only whitespace.
     assert 1 <= len(line) <= MAX_CHARS and line.strip(), "gate failed"
     line.encode("utf-8")

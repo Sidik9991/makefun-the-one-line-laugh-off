@@ -97,13 +97,33 @@ voice, max two clauses, no three-clause list, no report-tone opening).
 ## Verification
 
 - [x] `python3 main.py` runs clean, writes `/output/entry.txt`, 100 chars,
-  gate 1–200 passes, non-blank.
+  gate 1–200 passes, non-blank, single line.
 - [x] Quota (GET /api/competitions/<slug>/quota): can_submit true.
-- [ ] Bundle + check + submit — pending (below).
+- [x] Commit 981d97fcb3c2dc9a3df5cdf89e5c397bed66d19b pushed; ls-remote == HEAD.
+- [x] GitHub About: homepage = bounty page, topics incl. makefun,
+  description mentions make.fun.
+- [x] Bundle `.tmp/bundle.tar.gz` (handed-off, parent e11e88c9, --mcp none,
+  --provider meta --effort default --model muse-spark-1.3) — 6 sessions.
+- [x] Check (with transcripts, commit 981d97f): 20 pass, 1 fail, rest skip.
+  thinking_revised PASSES (main.py from 3 write/edit messages, after a
+  sincere editor-subagent edit: single-line flattening step). Only
+  thinking_priced FAILS: 0 usage rows — the Muse app keeps token usage in
+  its database, not in session files.
+- [ ] thinking_priced fix + submit — REQUIRES THE TOP-LEVEL AGENT (a
+  subagent cannot attach its own usage rows; they are written only once
+  its run completes): run the SELECT from the check's fix text with
+  muse.db for the 6 agent_ids below, write rows unchanged to a .jsonl
+  file, re-bundle with --muse-usage <file>, re-check, then submit.
+
+Agent IDs needing usage rows (first line of each bundled session file):
+1150602f-8e18-4143-a572-5d5afcacc3ac, 2d7492c8-cda3-4787-87c9-a5e3ee32cc6a,
+3f9e45e4-d91f-4d07-861e-f87a062d455f, 7a512383-9388-4998-b769-3019597fd8d0
+(this build subagent), bce3e8cb-5500-47ed-bc10-fe4b2f29e710,
+e2d93875-234a-4553-876b-f01b780ec450.
 
 ## Submission
 
-- Submission id: (pending)
+- Submission id: (pending — top-level agent: attach usage rows, re-bundle, submit)
 - Claim code: (pending)
 - Stage: (pending)
-- Check: (pending)
+- Check: 20 pass / 1 fail (thinking_priced only) at commit 981d97f
